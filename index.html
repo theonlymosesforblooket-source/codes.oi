@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LG: The Language Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-root">
+        <header id="top-bar">
+            <div id="title-box">
+                <h1>LG: The Language Game</h1>
+                <p id="subtitle">A 6‑level cipher gauntlet.</p>
+            </div>
+            <div id="status-box">
+                <div id="level-display">Level: <span id="level-number">1</span>/6</div>
+                <div id="lives-display">
+                    Lives:
+                    <span class="life" data-life="1">♥</span>
+                    <span class="life" data-life="2">♥</span>
+                    <span class="life" data-life="3">♥</span>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-area">
+            <section id="start-screen">
+                <h2>Welcome, Decoder.</h2>
+                <p>
+                    Each level hides a phrase behind a different cipher.  
+                    Your job is simple: decode the phrase and enter it below.
+                </p>
+                <p id="start-warning">
+                    There are only 5 levels.  
+                    At least, that’s what they say.
+                </p>
+                <button id="start-button">Start Game</button>
+            </section>
+
+            <section id="puzzle-screen" class="hidden">
+                <h2 id="puzzle-title">Level 1 — Keyboard Chaos</h2>
+
+                <div id="encoded-box">
+                    <p id="encoded-label">Encoded text:</p>
+                    <div id="encoded-content">jr;;p</div>
+                </div>
+
+                <div id="hint-box">
+                    <p id="hint-text"></p>
+                </div>
+
+                <div id="answer-box">
+                    <label for="answer-input">Decoded phrase:</label>
+                    <input id="answer-input" type="text"
+                           autocomplete="off" spellcheck="false"
+                           placeholder="type the full phrase here">
+                    <button id="submit-button">Submit</button>
+                </div>
+
+                <div id="feedback-box">
+                    <p id="feedback-message"></p>
+                </div>
+
+                <div id="nav-buttons">
+                    <button id="next-level-button" class="hidden">Next Level</button>
+                    <button id="restart-button" class="hidden">Restart from Level 1</button>
+                </div>
+            </section>
+
+            <section id="level6-warning" class="hidden">
+                <div id="warning-card">
+                    <h2>Level 6?</h2>
+                    <p>
+                        You shouldn’t be here.  
+                        This is a work in progress. Not meant for players.
+                    </p>
+                    <p>
+                        There is no “Continue” button. Only a way out.
+                    </p>
+                    <button id="warning-close">✕</button>
+                </div>
+            </section>
+
+            <section id="ending-screen" class="hidden">
+                <h2 id="ending-title">The Language Breaks You.</h2>
+                <p id="ending-text">
+                    You ran out of lives in the cipher gauntlet.
+                    The language wins. For now.
+                </p>
+                <button id="ending-restart">Back to Level 1</button>
+            </section>
+
+            <!-- Secret Level 6 buttons (shown only if perfect run) -->
+            <button id="secret-btn-top-left" class="secret-button hidden"></button>
+            <button id="secret-btn-bottom-right" class="secret-button hidden"></button>
+
+            <section id="secret-ending" class="hidden">
+                <div id="secret-card">
+                    <h2>You Broke The Game.</h2>
+                    <p id="secret-text">
+                        You reached Level 6 with all your lives
+                        and still had the nerve to click where
+                        you weren’t supposed to.  
+                        The language was never the test. You were.
+                    </p>
+                    <button id="secret-restart">Play Again</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
